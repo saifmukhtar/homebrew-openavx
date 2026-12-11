@@ -1,8 +1,8 @@
 class Openavx < Formula
   desc "Open Audio-Video eXchange (OpenAVX) C99 high-performance IP streaming suite"
   homepage "https://github.com/saifmukhtar/openavx"
-  url "https://github.com/saifmukhtar/openavx/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "1488ab863e1cda4faea358a8b99dd776c7815f914bca02bc611111c199ca2c96"
+  url "https://github.com/saifmukhtar/openavx/archive/refs/tags/v0.5.2.tar.gz"
+  sha256 "a096e1e5393eb3976ee59de379891b3b7557e559a86e4b47d9bd46a0d8daf7e4"
   license "AGPL-3.0-or-later WITH Classpath-exception-2.0"
   head "https://github.com/saifmukhtar/openavx.git", branch: "main"
 
@@ -42,6 +42,6 @@ class Openavx < Formula
       }
     EOS
     system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-Wl,-rpath,#{lib}", "-lopenavx", "-o", "test"
-    assert_match "openavx v0.5.1", shell_output("./test")
+    assert_match "openavx v0.5.2", shell_output("./test")
   end
 end
